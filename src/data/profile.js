@@ -8,4 +8,5 @@ export const profile = {
   certificate: media('/documents/acpc-icpc.pdf'),
 }
 
-export const sections = ['Home', 'Projects', 'Skills', 'About', 'Experience', 'Contact']
+// Main navigation and page order. The contact footer has a dedicated CTA.
+export const sections = ['Home', 'About', 'Experience', 'Skills', 'Projects']

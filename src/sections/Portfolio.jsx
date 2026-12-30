@@ -1,16 +1,16 @@
 import { useLayoutEffect } from 'react'
 import { sections } from '../data/profile'
 import About from './About'
+import Experience from './Experience'
 import Skills from './Skills'
 import Projects from './Projects'
-import Experience from './Experience'
 import Contact from './Contact'
 import { Scene } from '../components/Scene'
 import '../styles/sections.css'
 import '../styles/projects.css'
 import '../styles/contact.css'
 
-const content = { Projects, Skills, About, Experience, Contact }
+const content = { About, Experience, Skills, Projects }
 
 export default function Portfolio() {
   useLayoutEffect(() => {
@@ -25,6 +25,7 @@ export default function Portfolio() {
         const Section = content[name]
         return <Scene key={name} name={name.toLowerCase()}><Section /></Scene>
       })}
+      <Scene name="contact"><Contact /></Scene>
     </>
   )
 }

@@ -35,7 +35,7 @@ function CopyEmail() {
 
 export default function Contact() {
   return (
-    <section className="contact" aria-labelledby="contact-title">
+    <footer className="contact" aria-labelledby="contact-title">
       <div className="shell contact-content">
         <div>
           <Title id="contact">Let’s talk</Title>
@@ -51,12 +51,12 @@ export default function Contact() {
           </a>
         </div>
       </div>
-      <footer>
+      <div className="footer-bar">
         <div className="shell footer-content">
           <Brand />
           <span>© {new Date().getFullYear()} {profile.name}</span>
         </div>
-      </footer>
-    </section>
+      </div>
+    </footer>
   )
 }

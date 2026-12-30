@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Menu, X } from 'lucide-react'
 import { sections } from '../data/profile'
 
+const menuLabels = { Home: 'Intro', About: 'About Me' }
+
 export function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Menna El-Sobky, home">
@@ -53,8 +55,10 @@ export default function Navigation() {
             {open ? <X /> : <Menu />}
           </button>
           <nav aria-label="Main" id="site-menu" className={open ? 'site-menu is-open' : 'site-menu'}>
-            {sections.slice(0, -1).map(name => (
-              <a key={name} href={'#' + name.toLowerCase()} aria-current={active === name ? 'location' : undefined}>{name === 'Skills' ? 'Services' : name}</a>
+            {sections.map(name => (
+              <a key={name} href={'#' + name.toLowerCase()} aria-current={active === name ? 'location' : undefined}>
+                {menuLabels[name] ?? name}
+              </a>
             ))}
           </nav>
           <a href="#contact" className="button primary talk" aria-current={active === 'Contact' ? 'location' : undefined}>
