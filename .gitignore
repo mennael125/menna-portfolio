@@ -1,4 +1,6 @@
-node_modules/
-dist/
+node_modules
+dist
+.env*
+menna-portfolio.html
 .DS_Store
-*.local
+*.log

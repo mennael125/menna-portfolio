@@ -1,0 +1,244 @@
+/* Each surface moves on the native scroll axis. The extra overlap behind it
+   lets the next surface slide over it without adding empty scrolling space. */
+main { display: flow-root; overflow: clip; overflow-anchor: none }
+.scene { position: relative; isolation: isolate; outline: none; scroll-margin: 0 }
+.scene:focus-visible { outline: none; scroll-margin: 0 }
+.scene-layer { --arrive: 0; --depart: 0; position: relative }
+.scene-surface {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+  overflow: clip;
+  min-height: 100svh;
+}
+.scene-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 53% 73% at var(--spot,80%) 18%, #50269939, transparent),
+    radial-gradient(ellipse 58% 78% at 20% 102%, #2814592c, transparent);
+}
+#home .scene-surface::before { display: none }
+#home .hero-inner {
+  min-height: calc(100svh - clamp(98px,12vh,124px) - 2px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.scene .block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(148px,17vh,208px) clamp(84px,10vh,130px);
+  border: 0;
+  background: transparent;
+}
+.scene-title { overflow: clip; padding: .085em .07em .18em; margin: -.085em -.07em -.18em }
+.title-text { display: inline-block; transform-origin: left center }
+.scene-title .period { color: var(--accent) }
+#about, #experience { --spot: 5% }
+#contact { --spot: 52% }
+#skills .scene-surface, #experience .scene-surface { background-color: #0c0b13 }
+.scene .silk {
+  --turn: 1;
+  --power: .38;
+  --angle: 0deg;
+  position: absolute;
+  pointer-events: none;
+  inset: auto -10% -12%;
+  height: 72svh;
+  background: url('/images/silk.svg') center / 100% 100% no-repeat;
+  z-index: -1;
+  opacity: var(--power);
+  transform: scaleX(var(--turn)) rotate(var(--angle));
+}
+#home .silk {
+  inset: 26% -4% auto 26%;
+  height: 58%;
+  --angle: -12deg;
+  --power: .36;
+  mask-image: linear-gradient(to right, transparent 6%, #000 54%);
+}
+#about .silk { --turn: -1; --power: .29; height: 58%; bottom: -11% }
+#skills .silk { --angle: -17deg; --power: .37; inset: 0 -45% auto 10%; height: 52svh }
+#projects .silk { --power: .19; top: -10svh; bottom: auto; height: 68svh }
+#experience .silk { --turn: -1; --power: .35; --angle: -24deg; right: 50%; left: -53%; height: 88svh; bottom: 19% }
+#contact .silk { --power: .77; inset: 15% -14% auto; height: 72% }
+#contact .contact { background: radial-gradient(ellipse 43% 36% at 50% 51%, #09080ef5 24%, transparent) }
+#home .art { transform-origin: center }
+#home h1 { animation-name: type-in }
+@keyframes type-in {
+  from { clip-path: inset(0 104% 0 0); transform: translateY(24px); opacity: .35 }
+  to { clip-path: inset(0 -5% 0 -5%); transform: none; opacity: 1 }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene:not(:last-child) { margin-bottom: -100lvh }
+  .scene:not(:last-child)::after { content: ''; display: block; height: 100lvh; pointer-events: none }
+  .scene-layer {
+    position: sticky;
+    top: 0;
+    --rise: clamp(0, (var(--arrive) - .07) * 1.12, 1);
+    --exit: clamp(0, var(--depart) * 1.2, 1);
+    --rim: clamp(0, var(--arrive) * 3.6, 1);
+    --edge-radius: calc(var(--rim) * clamp(26px,5vw,84px));
+  }
+  .scene-surface {
+    transform-origin: 50% calc(100% - 50svh);
+    transform: translateY(calc(var(--exit) * -7svh)) scale(calc(1 - var(--exit) * .115));
+    border-radius: var(--edge-radius) var(--edge-radius) 0 0;
+    box-shadow: 0 -16px 60px rgb(0 0 0 / calc(var(--rim) * .48));
+  }
+  .long-scene { position: relative }
+  .long-scene .scene-surface {
+    transform: translateY(calc(var(--depart) * 10svh)) scale(calc(1 - var(--exit) * .065));
+  }
+  .scene-layer::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: 0 0 auto;
+    height: 100px;
+    border-radius: var(--edge-radius) var(--edge-radius) 0 0;
+    background: radial-gradient(ellipse 56% 42% at calc(98% - var(--arrive) * 85%) 0, #aa6cff66, transparent);
+    border-top: 1px solid #c0a0ff91;
+    opacity: var(--rim);
+  }
+  .scene-surface::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: #030209;
+    opacity: calc(var(--exit) * .81);
+  }
+  .scene .silk {
+    opacity: calc(var(--power) + var(--rise) * .42 + var(--exit) * .24);
+    transform: translate3d(calc(var(--rise) * 8% - var(--exit) * 12%),calc(var(--rise) * -33% + var(--exit) * -44%),0)
+      scaleX(var(--turn)) rotate(calc(var(--angle) + var(--rise) * 11deg - var(--exit) * 12deg)) scale(calc(1 + var(--exit) * .32));
+  }
+  .silk::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    opacity: .44;
+    animation: thread 12s ease-in-out infinite alternate;
+  }
+  @keyframes thread {
+    from { transform: translate(-1%, 3%) scaleY(.87) }
+    to { transform: translate(1%,-3%) scaleY(1.11) }
+  }
+  .scene .title-text {
+    --gate: clamp(0, (var(--rise) - .24) * 1.74, 1);
+    transform: perspective(850px) translate3d(0,calc(var(--gate) * 107%),calc(var(--gate) * -115px))
+      rotateX(calc(var(--gate) * -60deg));
+    opacity: calc(1 - var(--gate));
+  }
+  .scene .scene-title {
+    transform: translateX(calc(var(--exit) * -8vw)) scale(calc(1 + .14 * var(--exit)));
+    transform-origin: left;
+  }
+  #home .intro { transform: translate3d(calc(var(--exit) * -13vw),calc(var(--exit) * -9vh),0); opacity: calc(1 - var(--exit) * 1.4) }
+  #home .art {
+    translate: calc(var(--exit) * -7vw) calc(var(--exit) * -10vh);
+    rotate: calc(var(--exit) * -16deg);
+    scale: calc(1 + .76 * var(--exit));
+  }
+  #home .highlights { translate: 0 calc(var(--exit) * -7vh) }
+  #home .star-field { animation: twinkle 6s ease-in-out infinite alternate }
+  @keyframes twinkle { from { opacity: .55 } to { opacity: 1; transform: translateY(-13px) scale(1.056) } }
+  .about-copy p, .facts, .bento .panel, .skill-menu, #skill-details, .filters, .contact-actions {
+    --step: clamp(0, (var(--rise) - var(--delay-in,.12)) * 1.55, 1);
+    translate: calc(var(--step) * var(--shift,0px)) calc(var(--step) * 110px);
+    opacity: calc(1 - var(--step));
+  }
+  .about-copy p, .skill-menu { --shift: -60px; --delay-in: .23 }
+  .bento .panel { --shift: 95px }
+  .bento .panel:nth-child(2) { --delay-in: .03 }
+  .bento .certificate { --shift: 40px; --delay-in: 0 }
+  .certificate img { translate: 0 calc(var(--rise) * 82%) }
+  #skill-details, .filters { --shift: 80px; --delay-in: .22 }
+  .skill-list > div { animation: arrive .46s var(--ease) backwards }
+  .skill-list > div:nth-child(2) { animation-delay: .07s }
+  .skill-list > div:nth-child(3) { animation-delay: .14s }
+  .skill-list > div:nth-child(4) { animation-delay: .21s }
+  .skill-list > div:nth-child(5) { animation-delay: .28s }
+  .contact-actions { --delay-in: .05 }
+  #contact .scene-title { transform: scale(calc(1 + var(--rise) * .82)); transform-origin: center }
+  #contact .title-text { transform-origin: center }
+  .project-shot img { scale: calc(1 + var(--rise) * .22) }
+  .gallery > div, .timeline li {
+    --step: clamp(0, (var(--rise) - .065) * 1.46, 1);
+    opacity: calc(1 - var(--step));
+    transform: perspective(1250px) translate3d(0,calc(var(--step) * 110px),calc(var(--step) * -175px)) rotateX(calc(var(--step) * -19deg));
+  }
+  .gallery > div:nth-child(3n+1) { transform-origin: bottom right; --step: clamp(0,(var(--rise) - .2) * 1.6,1) }
+  .gallery > div:nth-child(3n) { transform-origin: bottom left; --step: clamp(0,var(--rise) * 1.6,1) }
+  .timeline li { transform: translateX(calc(var(--step) * 12vw)) }
+  .timeline li:nth-child(2) { transform: translateX(calc(var(--step) * 23vw)) }
+  .timeline li:nth-child(n+3) { transform: translateX(calc(var(--step) * 32vw)) }
+  /* Keep navigation stationary when jumping between distant sections. */
+  .floating-nav { view-transition-name: navigation }
+  .progress-bar { view-transition-name: progress }
+  ::view-transition-group(navigation), ::view-transition-group(progress) { z-index: 10 }
+  ::view-transition-old(root) { animation: recede .7s var(--ease) both; mix-blend-mode: normal }
+  ::view-transition-new(root) { animation: sweep .72s cubic-bezier(.75,.04,.22,1) both; mix-blend-mode: normal }
+  :root[data-direction="up"]::view-transition-new(root) { animation-name: sweep-back }
+  @keyframes recede { to { transform: scale(.88); opacity: .25 } }
+  @keyframes sweep {
+    from { clip-path: ellipse(90% 0 at 30% 100%); transform: translateY(10%) scale(1.06) }
+    to { clip-path: ellipse(110% 145% at 50% 100%); transform: none }
+  }
+  @keyframes sweep-back {
+    from { clip-path: ellipse(90% 0 at 70% 0); transform: translateY(-10%) scale(1.06) }
+    to { clip-path: ellipse(110% 145% at 50% 0); transform: none }
+  }
+}
+@media (max-width: 767px) {
+  .scene .block { padding-block: 114px 68px }
+  #home .silk { inset: 41% -40% auto; height: 40%; mask-image: none; --power: .45 }
+  #home .highlights li strong { font-size: clamp(15px,4.3vw,18px); line-height: 22px }
+  #home .highlights li:last-child strong { font-size: clamp(13px,3.6vw,16px) }
+  #skills .silk { top: 0; height: 40svh }
+  #contact .silk { inset-inline: -70% }
+  #home .art { scale: calc(1 + .22 * var(--exit,0)) }
+  .scene .bento .panel { --shift: 25px }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Keep the lower rows in long galleries and timelines moving into place
+       after the heading has finished entering the viewport. */
+    .gallery > div:nth-child(n+4), .timeline li:nth-child(n+3) .job, .credits details {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 66%;
+    }
+    @keyframes lift {
+      from { translate: 0 32px; scale: .965; opacity: .22 }
+      to { translate: 0; scale: 1; opacity: 1 }
+    }
+  }
+  @media (hover:hover) {
+    .project-shot, .primary { position: relative; overflow: hidden }
+    .project-shot::after, .primary::after {
+      content: '';
+      position: absolute;
+      inset: -40% auto -40% -55%;
+      width: 40%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, #ffffff30, transparent);
+      transform: skewX(-20deg);
+    }
+    .project-card:hover .project-shot::after, .primary:hover::after { animation: light-pass .85s var(--ease) }
+    @keyframes light-pass { to { transform: translateX(440%) skewX(-20deg) } }
+    .bento article { transition: transform .38s var(--ease), border-color .38s }
+    .bento article:hover { transform: perspective(720px) translateY(-5px) rotateX(4deg); border-color: #a37dff73 }
+  }
+}

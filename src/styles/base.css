@@ -1,0 +1,119 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #08080e;
+  --surface: #111119;
+  --raised: #191823;
+  --glass: rgba(18, 17, 27, .78);
+  --line: rgba(211, 199, 255, .13);
+  --subtle: rgba(211, 199, 255, .08);
+  --text: #f6f5fa;
+  --body: #b1b0c0;
+  --muted: #a09fb1;
+  --accent: #ac82ff;
+  --violet: #8b5cf6;
+  --purple: #6d28d9;
+  --bright: #c9afff;
+  --success: #57e6ad;
+  --gradient: linear-gradient(110deg, #8a54f5, #702ae6);
+  --glow: 139, 84, 250;
+  --shell: min(85vw, 1260px);
+  --radius: 22px;
+  --ease: cubic-bezier(.22, .68, .24, 1);
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-synthesis: none;
+  scroll-padding-top: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+/* Anchor links use the scene transition where supported. Avoid animating
+   browser-initiated scrolls when a dialog closes or a details panel opens. */
+@supports not (view-transition-name: navigation) {
+  :root { scroll-behavior: smooth }
+}
+*, *::before, *::after { box-sizing: border-box }
+body, p, h1, h2, h3, h4, ul, ol, figure { margin: 0 }
+body { line-height: 1.6 }
+body:has(dialog[open]) { overflow: hidden }
+ul, ol { padding: 0; list-style: none }
+img { display: block; max-width: 100% }
+a, button { color: inherit; -webkit-tap-highlight-color: transparent }
+a { text-decoration: none }
+button, textarea, input, select { font: inherit }
+button { cursor: pointer; border: 0; background: none; padding: 0 }
+button:disabled { cursor: wait; opacity: .65 }
+svg { flex-shrink: 0; vertical-align: middle }
+.lucide { stroke-width: 1.8 }
+::selection { color: #fff; background: var(--purple) }
+:focus-visible { scroll-margin-top: 110px; outline: 3px solid var(--bright); outline-offset: 5px }
+.shell { width: var(--shell); margin-inline: auto }
+.skip { position: fixed; z-index: 100; top: -120px; left: 20px; background: var(--surface); padding: 12px }
+.skip:focus { top: 12px }
+.loading { margin: 100px auto; text-align: center; color: var(--muted) }
+.button, .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  line-height: 1.3;
+  min-height: 54px;
+  padding: 0 25px;
+  transition: color .2s, background-color .2s, border-color .2s, box-shadow .25s, transform .3s var(--ease);
+}
+.primary {
+  background: var(--gradient);
+  border-color: #a77df275;
+  color: #fff;
+  box-shadow: 0 5px 28px #632bea35, inset 0 1px 0 #ffffff22;
+}
+.secondary, .icon-button {
+  background: rgba(255, 255, 255, .038);
+  border-color: rgba(212, 204, 237, .21);
+  color: var(--text);
+}
+.icon-button { padding: 0; width: 42px; min-height: 42px; border-radius: 50% }
+.button svg { transition: transform .24s var(--ease) }
+.button:active, .icon-button:active { transform: scale(.97) }
+@media (hover: hover) {
+  .primary:hover {
+    box-shadow: 0 6px 34px #753bf876, inset 0 0 20px #ffffff15;
+    transform: translateY(-2px);
+  }
+  .secondary:hover, .icon-button:hover {
+    border-color: var(--accent);
+    background-color: rgba(var(--glow), .11);
+    transform: translateY(-2px);
+  }
+  .button:hover .lucide-arrow-up-right { transform: translate(2px,-2px) }
+  .button:hover .lucide-download { transform: translateY(2px) }
+}
+@media (max-width: 1100px) {
+  :root { --shell: 90vw }
+}
+@media (max-width: 767px) {
+  :root { --shell: calc(100vw - 40px); --radius: 18px }
+}
+@media (max-width: 374px) { :root { --shell: calc(100vw - 28px) } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

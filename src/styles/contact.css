@@ -1,0 +1,70 @@
+.contact {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  text-align: center;
+  background: radial-gradient(ellipse 58% 49% at 50% 36%, #48218d35, transparent);
+}
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(30px, 4vw, 54px);
+  padding: 142px 0 88px;
+}
+.contact-content p { max-width: 35em; margin: 20px auto 0; text-wrap: balance }
+.contact h2 {
+  font-size: clamp(3.7rem, 10.9vw, 10.3rem);
+  font-weight: 680;
+  letter-spacing: -.069em;
+  line-height: 1.15;
+}
+.contact h2 .title-text {
+  background: linear-gradient(135deg, #fff 15%, #ece2ff 50%, #aa82f3 93%);
+  background-clip: text;
+  color: transparent;
+}
+.contact-actions, .email-line, .email-line > a, .footer-content { display: flex; align-items: center }
+.contact-actions { gap: 16px; flex-wrap: wrap; justify-content: center }
+.email-line {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 13px;
+  min-height: 58px;
+  padding: 6px 9px 6px 21px;
+  background: #151221db;
+}
+.email-line > a { gap: 12px; font-weight: 570; font-size: clamp(15px,1.3vw,19px); letter-spacing: -.02em }
+.email-line > a svg { color: var(--accent) }
+.email-line > a:hover { color: var(--bright) }
+.email-copy { position: relative }
+.email-copy button { border-radius: 10px; min-height: 36px; width: 36px; color: var(--body) }
+.email-copy span:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  background: var(--raised);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.contact-actions .button { min-height: 58px; padding-inline: 23px }
+footer { border-top: 1px solid var(--line); background: #0808107a }
+.footer-content { justify-content: space-between; min-height: 104px; gap: 15px }
+.footer-content > span { font-size: 13px; color: var(--muted) }
+@media (max-width: 767px) {
+  .contact h2 { font-size: 16vw }
+  .contact-actions { flex-direction: column }
+  .contact-actions .button { width: 100%; min-height: 52px }
+  .footer-content { min-height: 84px }
+  .footer-content > span { font-size: 11px }
+  .email-line { padding-left: 13px; gap: 10px }
+  .email-line > a { gap: 9px }
+}
+@media (max-width: 991px) {
+  .footer-content { justify-content: center; flex-direction: column; gap: 2px; min-height: 112px }
+}
