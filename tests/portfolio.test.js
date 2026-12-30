@@ -76,3 +76,15 @@ test('skills distinguish university work from current development services', () 
   assert.match(skills.get('AI coding tools'), /write code/i)
   assert.match(skills.get('Landing pages'), /layout.*style/)
 })
+
+test('skills stay in the existing service tabs and retain proficiency details', () => {
+  assert.deepEqual(capabilities.map(group => group.name), [
+    'Online stores', 'WordPress', 'Landing pages', 'Development',
+  ])
+  const [, wordpress, landing, development] = capabilities.map(group => new Map(group.rows))
+  assert.ok(wordpress.has('Website UI improvements'))
+  assert.ok(landing.has('UI/UX implementation'))
+  assert.ok(development.has('GitHub'))
+  assert.match(development.get('APIs & Postman'), /basic.*Postman/i)
+  assert.match(development.get('Front end'), /basic.*React/i)
+})

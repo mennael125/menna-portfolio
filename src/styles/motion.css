@@ -169,6 +169,7 @@ main { display: flow-root; overflow: clip; overflow-anchor: none }
   .skill-list > div:nth-child(3) { animation-delay: .14s }
   .skill-list > div:nth-child(4) { animation-delay: .21s }
   .skill-list > div:nth-child(5) { animation-delay: .28s }
+  .skill-list > div:nth-child(6) { animation-delay: .35s }
   .contact-actions { --delay-in: .05 }
   #contact .scene-title { transform: scale(calc(1 + var(--rise) * .82)); transform-origin: center }
   #contact .title-text { transform-origin: center }
